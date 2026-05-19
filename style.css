@@ -1,0 +1,207 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #fafaf8;
+  --fg: #1a1a1a;
+  --muted: #6b6b6b;
+  --accent: #c84b31;
+  --border: #e4e4e0;
+  --max: 680px;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+html { font-size: 18px; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-serif);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+
+/* ── Layout ── */
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 1.5rem;
+}
+
+.site-header .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  text-decoration: none;
+}
+
+.site-title span { color: var(--accent); }
+
+nav { display: flex; gap: 1.5rem; }
+nav a {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  text-decoration: none;
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+nav a:hover { color: var(--fg); }
+
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+/* ── Home: post list ── */
+
+.page-title {
+  font-family: var(--font-sans);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+
+.post-list { list-style: none; }
+
+.post-list li { border-top: 1px solid var(--border); }
+.post-list li:last-child { border-bottom: 1px solid var(--border); }
+
+.post-list a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  text-decoration: none;
+}
+
+.post-list a:hover .post-item-title { color: var(--accent); }
+
+.post-item-title {
+  font-size: 1.05rem;
+  font-weight: 400;
+  transition: color .15s;
+}
+
+.post-item-date {
+  font-family: var(--font-sans);
+  font-size: .8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ── Single post ── */
+
+.post-header { margin-bottom: 2.5rem; }
+
+.post-category {
+  font-family: var(--font-sans);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: .75rem;
+}
+
+.post-title {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  line-height: 1.25;
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+.post-meta {
+  font-family: var(--font-sans);
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.post-body { border-top: 1px solid var(--border); padding-top: 2rem; }
+
+.post-body p { margin-bottom: 1.4em; }
+.post-body p:last-child { margin-bottom: 0; }
+
+.post-body h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 2.5em 0 .75em;
+  font-family: var(--font-sans);
+}
+
+.post-body h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 2em 0 .5em;
+  font-family: var(--font-sans);
+}
+
+.post-body ul, .post-body ol {
+  margin: 0 0 1.4em 1.5em;
+}
+
+.post-body li { margin-bottom: .4em; }
+
+.post-body blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.25rem;
+  margin: 1.75em 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.post-body a { color: var(--accent); }
+
+.post-nav {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: .85rem;
+}
+
+.post-nav a { text-decoration: none; color: var(--muted); }
+.post-nav a:hover { color: var(--accent); }
+.post-nav .back { color: var(--muted); }
+
+/* ── About page ── */
+
+.about-intro { font-size: 1.15rem; margin-bottom: 1.5rem; }
+
+/* ── Responsive ── */
+
+@media (max-width: 480px) {
+  html { font-size: 16px; }
+  .post-list a { grid-template-columns: 1fr; gap: .25rem; }
+  .site-header .inner { flex-direction: column; gap: .5rem; }
+}
